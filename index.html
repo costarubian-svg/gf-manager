@@ -1,0 +1,1286 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GF Manager — Igreja Família Sorocaba</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #FAF7F2;
+    --warm: #F2EBE0;
+    --brown: #7C5C3E;
+    --brown-light: #A67C52;
+    --brown-dark: #4A3728;
+    --gold: #C9973A;
+    --gold-light: #E8C06A;
+    --green: #4A7C59;
+    --green-light: #6BA882;
+    --red: #C0392B;
+    --text: #2C1F14;
+    --text-muted: #8C7060;
+    --border: #DDD0C0;
+    --shadow: 0 4px 24px rgba(74,55,40,0.10);
+    --shadow-lg: 0 8px 40px rgba(74,55,40,0.18);
+    --radius: 14px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: var(--brown-dark);
+    padding: 18px 32px;
+    display: flex; align-items: center; gap: 14px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.18);
+    position: sticky; top: 0; z-index: 100;
+  }
+  .logo-circle {
+    width: 44px; height: 44px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px; flex-shrink: 0;
+  }
+  header h1 {
+    font-family: 'Playfair Display', serif;
+    color: var(--cream); font-size: 1.2rem; font-weight: 700;
+  }
+  header p { color: var(--gold-light); font-size: 0.78rem; margin-top: 1px; }
+  .header-actions { margin-left: auto; display: flex; gap: 8px; flex-shrink: 0; }
+  .btn-header {
+    padding: 7px 14px; border: 1.5px solid rgba(255,255,255,0.25); border-radius: 8px;
+    background: rgba(255,255,255,0.08); color: var(--cream);
+    font-family: 'DM Sans', sans-serif; font-size: 0.8rem; font-weight: 600;
+    cursor: pointer; display: flex; align-items: center; gap: 6px;
+    transition: all .2s; white-space: nowrap;
+  }
+  .btn-header:hover { background: rgba(255,255,255,0.18); border-color: var(--gold-light); }
+  .btn-header.import { background: rgba(201,151,58,0.25); border-color: var(--gold); }
+  .btn-header.import:hover { background: rgba(201,151,58,0.4); }
+
+  /* ── TABS ── */
+  nav.tabs {
+    background: var(--warm); border-bottom: 2px solid var(--border);
+    display: flex; padding: 0 24px; gap: 4px; overflow-x: auto;
+  }
+  .tab-btn {
+    padding: 14px 20px; border: none; background: none; cursor: pointer;
+    font-family: 'DM Sans', sans-serif; font-size: 0.88rem; font-weight: 500;
+    color: var(--text-muted); border-bottom: 3px solid transparent;
+    margin-bottom: -2px; white-space: nowrap; transition: all .2s;
+    display: flex; align-items: center; gap: 7px;
+  }
+  .tab-btn.active { color: var(--brown); border-bottom-color: var(--gold); font-weight: 600; }
+  .tab-btn:hover:not(.active) { color: var(--brown-light); }
+
+  .tab-panel { display: none; padding: 28px 24px; max-width: 1100px; margin: 0 auto; }
+  .tab-panel.active { display: block; }
+
+  /* ── SECTION TITLE ── */
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem; color: var(--brown-dark); margin-bottom: 6px;
+  }
+  .section-sub { color: var(--text-muted); font-size: 0.88rem; margin-bottom: 24px; }
+
+  /* ── CARD ── */
+  .card {
+    background: #fff; border-radius: var(--radius);
+    border: 1px solid var(--border); box-shadow: var(--shadow);
+    padding: 24px; margin-bottom: 20px;
+  }
+  .card-title {
+    font-weight: 600; font-size: 0.95rem; color: var(--brown-dark);
+    margin-bottom: 16px; display: flex; align-items: center; gap: 8px;
+  }
+
+  /* ── FORM ── */
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .form-grid.cols3 { grid-template-columns: 1fr 1fr 1fr; }
+  .form-group { display: flex; flex-direction: column; gap: 5px; }
+  .form-group.full { grid-column: 1 / -1; }
+  label { font-size: 0.78rem; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: .04em; }
+  input, select, textarea {
+    padding: 10px 13px; border: 1.5px solid var(--border); border-radius: 9px;
+    font-family: 'DM Sans', sans-serif; font-size: 0.9rem; color: var(--text);
+    background: var(--cream); transition: border-color .2s, box-shadow .2s;
+    outline: none;
+  }
+  input:focus, select:focus, textarea:focus {
+    border-color: var(--gold); box-shadow: 0 0 0 3px rgba(201,151,58,0.13);
+  }
+  textarea { resize: vertical; min-height: 70px; }
+
+  /* ── BUTTONS ── */
+  .btn {
+    padding: 11px 22px; border: none; border-radius: 9px; cursor: pointer;
+    font-family: 'DM Sans', sans-serif; font-size: 0.88rem; font-weight: 600;
+    transition: all .2s; display: inline-flex; align-items: center; gap: 7px;
+  }
+  .btn-primary { background: var(--brown-dark); color: #fff; }
+  .btn-primary:hover { background: var(--brown); box-shadow: 0 4px 12px rgba(74,55,40,0.25); }
+  .btn-gold { background: var(--gold); color: #fff; }
+  .btn-gold:hover { background: var(--brown-light); }
+  .btn-outline { background: transparent; border: 1.5px solid var(--border); color: var(--text-muted); }
+  .btn-outline:hover { border-color: var(--gold); color: var(--brown); }
+  .btn-green { background: var(--green); color: #fff; }
+  .btn-green:hover { background: #3a6347; }
+  .btn-sm { padding: 6px 13px; font-size: 0.8rem; }
+  .btn-danger { background: var(--red); color: #fff; }
+  .btn-danger:hover { opacity: .85; }
+
+  .actions { display: flex; gap: 10px; margin-top: 18px; flex-wrap: wrap; }
+
+  /* ── TABLE ── */
+  .table-wrap { overflow-x: auto; border-radius: var(--radius); border: 1px solid var(--border); }
+  table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+  th {
+    background: var(--brown-dark); color: var(--cream);
+    padding: 11px 14px; text-align: left; font-weight: 600; font-size: 0.78rem;
+    text-transform: uppercase; letter-spacing: .04em; white-space: nowrap;
+  }
+  td { padding: 11px 14px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: var(--warm); }
+
+  /* ── BADGES ── */
+  .badge {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 3px 10px; border-radius: 99px; font-size: 0.75rem; font-weight: 600;
+  }
+  .badge-pending { background: #FFF3CD; color: #856404; }
+  .badge-contacted { background: #D1ECF1; color: #0C5460; }
+  .badge-allocated { background: #D4EDDA; color: #155724; }
+  .badge-day {
+    background: rgba(201,151,58,0.15); color: var(--brown);
+    font-size: 0.72rem; padding: 2px 8px; border-radius: 99px;
+  }
+
+  /* ── SEARCH BAR ── */
+  .search-bar {
+    display: flex; gap: 10px; margin-bottom: 18px; align-items: center; flex-wrap: wrap;
+  }
+  .search-bar input { flex: 1; min-width: 200px; }
+  .filter-sel { padding: 10px 13px; border: 1.5px solid var(--border); border-radius: 9px; background: var(--cream); font-family: 'DM Sans',sans-serif; font-size: 0.88rem; color: var(--text); cursor: pointer; }
+
+  /* ── GF FINDER ── */
+  .gf-result-card {
+    border: 1.5px solid var(--border); border-radius: 12px; padding: 16px 20px;
+    margin-bottom: 12px; background: #fff; display: flex;
+    justify-content: space-between; align-items: center; gap: 16px;
+    transition: border-color .2s, box-shadow .2s;
+  }
+  .gf-result-card:hover { border-color: var(--gold); box-shadow: var(--shadow); }
+  .gf-rank {
+    width: 36px; height: 36px; border-radius: 50%; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 0.9rem;
+  }
+  .rank-1 { background: var(--gold); color: #fff; }
+  .rank-2 { background: var(--brown-light); color: #fff; }
+  .rank-3 { background: var(--brown); color: #fff; }
+  .gf-info h4 { font-weight: 600; font-size: 0.95rem; color: var(--brown-dark); }
+  .gf-info p { font-size: 0.82rem; color: var(--text-muted); margin-top: 3px; }
+  .gf-dist { font-weight: 700; color: var(--green); font-size: 0.9rem; white-space: nowrap; }
+  .gf-meta { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 6px; }
+
+  /* ── STATS ── */
+  .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 14px; margin-bottom: 24px; }
+  .stat-card {
+    background: #fff; border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 18px; text-align: center; box-shadow: var(--shadow);
+  }
+  .stat-num { font-family: 'Playfair Display', serif; font-size: 2.2rem; color: var(--brown-dark); font-weight: 700; }
+  .stat-label { font-size: 0.78rem; color: var(--text-muted); margin-top: 4px; text-transform: uppercase; letter-spacing: .04em; }
+
+  /* ── MODAL ── */
+  .modal-overlay {
+    display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.45);
+    z-index: 999; align-items: center; justify-content: center; padding: 20px;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal {
+    background: #fff; border-radius: 18px; max-width: 580px; width: 100%;
+    max-height: 90vh; overflow-y: auto; box-shadow: var(--shadow-lg); padding: 28px;
+    animation: slideUp .25s ease;
+  }
+  @keyframes slideUp { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+  .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+  .modal-header h3 { font-family: 'Playfair Display', serif; font-size: 1.2rem; color: var(--brown-dark); }
+  .close-btn { background: none; border: none; cursor: pointer; font-size: 1.3rem; color: var(--text-muted); padding: 4px; }
+  .close-btn:hover { color: var(--red); }
+
+  /* ── TOAST ── */
+  #toast {
+    position: fixed; bottom: 28px; right: 28px; z-index: 9999;
+    background: var(--brown-dark); color: #fff; padding: 13px 22px;
+    border-radius: 10px; font-size: 0.88rem; font-weight: 500;
+    box-shadow: var(--shadow-lg); transform: translateY(80px); opacity: 0;
+    transition: all .3s; pointer-events: none;
+  }
+  #toast.show { transform: translateY(0); opacity: 1; }
+
+  /* ── EMPTY STATE ── */
+  .empty-state { text-align: center; padding: 48px 20px; color: var(--text-muted); }
+  .empty-state .icon { font-size: 2.5rem; margin-bottom: 12px; }
+  .empty-state p { font-size: 0.9rem; }
+
+  /* ── RESPONSIVE ── */
+  @media(max-width: 640px) {
+    .form-grid, .form-grid.cols3 { grid-template-columns: 1fr; }
+    header { padding: 14px 16px; }
+    .tab-panel { padding: 20px 14px; }
+    .gf-result-card { flex-direction: column; align-items: flex-start; }
+  }
+
+  /* ── MAP PLACEHOLDER ── */
+  .map-ph {
+    background: linear-gradient(135deg, #e8f4ea, #d4edda);
+    border: 1.5px dashed var(--green-light); border-radius: 10px;
+    padding: 20px; text-align: center; color: var(--green); font-size: 0.85rem;
+    margin-top: 12px;
+  }
+
+  .divider { height: 1px; background: var(--border); margin: 20px 0; }
+  .text-muted { color: var(--text-muted); font-size: 0.83rem; }
+  .mt8 { margin-top: 8px; }
+
+  /* ── KANBAN ── */
+  .kanban-board {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    align-items: start;
+  }
+  @media(max-width: 900px) { .kanban-board { grid-template-columns: repeat(2, 1fr); } }
+  @media(max-width: 500px) { .kanban-board { grid-template-columns: 1fr; } }
+
+  .kanban-col {
+    background: var(--warm);
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    overflow: hidden;
+  }
+  .kanban-col-header {
+    padding: 12px 16px;
+    font-weight: 700; font-size: 0.82rem;
+    text-transform: uppercase; letter-spacing: .05em;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .kanban-col-header .col-count {
+    background: rgba(255,255,255,0.5);
+    border-radius: 99px; padding: 2px 9px;
+    font-size: 0.78rem; font-weight: 700;
+  }
+  .col-lead .kanban-col-header    { background: #E8D5F5; color: #6B21A8; }
+  .col-aguardando .kanban-col-header { background: #FEF3C7; color: #92400E; }
+  .col-emAlocacao .kanban-col-header { background: #DBEAFE; color: #1E40AF; }
+  .col-alocado .kanban-col-header  { background: #D1FAE5; color: #065F46; }
+
+  .kanban-cards { padding: 10px; display: flex; flex-direction: column; gap: 8px; min-height: 60px; }
+
+  .kanban-card {
+    background: #fff;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    padding: 12px 14px;
+    box-shadow: 0 2px 8px rgba(74,55,40,0.07);
+    cursor: pointer;
+    transition: box-shadow .2s, transform .15s;
+  }
+  .kanban-card:hover { box-shadow: var(--shadow); transform: translateY(-2px); }
+  .kanban-card h5 { font-size: 0.88rem; font-weight: 600; color: var(--brown-dark); margin-bottom: 4px; }
+  .kanban-card p  { font-size: 0.76rem; color: var(--text-muted); line-height: 1.5; }
+  .kanban-card .card-tags { display: flex; gap: 5px; flex-wrap: wrap; margin-top: 7px; }
+
+  .kanban-empty {
+    text-align: center; padding: 20px 10px;
+    color: var(--text-muted); font-size: 0.8rem;
+  }
+
+  .status-dot {
+    width: 8px; height: 8px; border-radius: 50%; display: inline-block; margin-right: 4px;
+  }
+  .dot-pending { background: #ffc107; }
+  .dot-contacted { background: #17a2b8; }
+  .dot-allocated { background: #28a745; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo-circle">✟</div>
+  <div>
+    <h1>GF Manager</h1>
+    <p>Igreja Família Sorocaba</p>
+  </div>
+  <div class="header-actions">
+    <button class="btn-header import" onclick="importarDados()">📂 Importar</button>
+    <button class="btn-header" onclick="exportarDados()">💾 Exportar</button>
+  </div>
+  <input type="file" id="import-file" accept=".json" style="display:none" onchange="lerArquivoImport(event)">
+</header>
+
+<nav class="tabs">
+  <button class="tab-btn active" onclick="switchTab('dashboard')">📊 Dashboard</button>
+  <button class="tab-btn" onclick="switchTab('leads')">👥 Interessados</button>
+  <button class="tab-btn" onclick="switchTab('kanban')">📋 Kanban</button>
+  <button class="tab-btn" onclick="switchTab('novo-lead')">➕ Novo Interessado</button>
+  <button class="tab-btn" onclick="switchTab('gfs')">🏠 Grupos Familiares</button>
+  <button class="tab-btn" onclick="switchTab('buscar')">🔍 Buscar GF</button>
+</nav>
+
+<!-- DASHBOARD -->
+<div id="tab-dashboard" class="tab-panel active">
+  <h2 class="section-title">Visão Geral</h2>
+  <p class="section-sub">Acompanhe o status dos interessados e GFs ativos.</p>
+
+  <div class="stats-grid" id="stats-grid"></div>
+
+  <div class="card">
+    <div class="card-title">📋 Últimos Interessados</div>
+    <div class="table-wrap">
+      <table id="dash-table">
+        <thead><tr>
+          <th>Nome</th><th>Bairro</th><th>Dia</th><th>GF Indicado</th><th>Status</th>
+        </tr></thead>
+        <tbody id="dash-tbody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- KANBAN -->
+<div id="tab-kanban" class="tab-panel">
+  <h2 class="section-title">Kanban de Interessados</h2>
+  <p class="section-sub">Visualize o progresso de cada pessoa no funil de alocação.</p>
+  <div class="kanban-board">
+    <div class="kanban-col col-lead">
+      <div class="kanban-col-header">🙋 Lead <span class="col-count" id="k-count-lead">0</span></div>
+      <div class="kanban-cards" id="k-col-lead"></div>
+    </div>
+    <div class="kanban-col col-aguardando">
+      <div class="kanban-col-header">⏳ Aguard. Retorno <span class="col-count" id="k-count-aguardando">0</span></div>
+      <div class="kanban-cards" id="k-col-aguardando"></div>
+    </div>
+    <div class="kanban-col col-emAlocacao">
+      <div class="kanban-col-header">🔄 Em Alocação <span class="col-count" id="k-count-emAlocacao">0</span></div>
+      <div class="kanban-cards" id="k-col-emAlocacao"></div>
+    </div>
+    <div class="kanban-col col-alocado">
+      <div class="kanban-col-header">✅ Alocado <span class="col-count" id="k-count-alocado">0</span></div>
+      <div class="kanban-cards" id="k-col-alocado"></div>
+    </div>
+  </div>
+</div>
+
+<!-- LISTA DE LEADS -->
+<div id="tab-leads" class="tab-panel">
+  <h2 class="section-title">Interessados</h2>
+  <p class="section-sub">Gerencie todos os interessados em participar de um GF.</p>
+
+  <div class="search-bar">
+    <input type="text" id="search-leads" placeholder="🔍  Buscar por nome, bairro, líder..." oninput="renderLeads()">
+    <select class="filter-sel" id="filter-status" onchange="renderLeads()">
+      <option value="">Todas as etapas</option>
+      <option value="lead">Lead</option>
+      <option value="aguardando">Aguardando Retorno</option>
+      <option value="emAlocacao">Em Alocação</option>
+      <option value="alocado">Alocado</option>
+    </select>
+    <select class="filter-sel" id="filter-dia" onchange="renderLeads()">
+      <option value="">Todos os dias</option>
+      <option>Segunda</option><option>Terça</option><option>Quarta</option>
+      <option>Quinta</option><option>Sexta</option><option>Sábado</option><option>Domingo</option>
+    </select>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr>
+        <th>Nome</th><th>Idade</th><th>Bairro / Endereço</th><th>Estado Civil</th>
+        <th>Filhos</th><th>Dia Preferido</th><th>GF Indicado</th><th>Líder</th>
+        <th>Status</th><th>Ações</th>
+      </tr></thead>
+      <tbody id="leads-tbody"></tbody>
+    </table>
+  </div>
+</div>
+
+<!-- NOVO LEAD -->
+<div id="tab-novo-lead" class="tab-panel">
+  <h2 class="section-title">Novo Interessado</h2>
+  <p class="section-sub">Preencha os dados da pessoa interessada em participar de um GF.</p>
+
+  <div class="card">
+    <div class="card-title">👤 Dados Pessoais</div>
+    <div class="form-grid">
+      <div class="form-group">
+        <label>Nome Completo *</label>
+        <input type="text" id="f-nome" placeholder="Nome da pessoa">
+      </div>
+      <div class="form-group">
+        <label>Telefone / WhatsApp</label>
+        <input type="text" id="f-tel" placeholder="(15) 9 0000-0000">
+      </div>
+      <div class="form-group">
+        <label>Idade</label>
+        <input type="number" id="f-idade" placeholder="Ex: 34" min="1" max="120">
+      </div>
+      <div class="form-group">
+        <label>Estado Civil</label>
+        <select id="f-civil">
+          <option value="">Selecione</option>
+          <option>Solteiro(a)</option><option>Casado(a)</option>
+          <option>Divorciado(a)</option><option>Viúvo(a)</option><option>União Estável</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Quantidade de Filhos</label>
+        <input type="number" id="f-filhos" placeholder="0" min="0">
+      </div>
+      <div class="form-group">
+        <label>Dia da Semana de Interesse</label>
+        <select id="f-dia">
+          <option value="">Selecione</option>
+          <option>Segunda</option><option>Terça</option><option>Quarta</option>
+          <option>Quinta</option><option>Sexta</option><option>Sábado</option><option>Domingo</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+    <div class="card-title">📍 Endereço</div>
+    <div class="form-grid cols3">
+      <div class="form-group full">
+        <label>Endereço Completo *</label>
+        <input type="text" id="f-end" placeholder="Rua, número, bairro, Sorocaba - SP">
+      </div>
+      <div class="form-group">
+        <label>Bairro</label>
+        <input type="text" id="f-bairro" placeholder="Bairro">
+      </div>
+      <div class="form-group">
+        <label>CEP</label>
+        <input type="text" id="f-cep" placeholder="18000-000">
+      </div>
+      <div class="form-group">
+        <label>Latitude (opcional)</label>
+        <input type="text" id="f-lat" placeholder="-23.500...">
+      </div>
+    </div>
+
+    <div class="divider"></div>
+    <div class="card-title">🏠 Alocação no GF</div>
+    <div class="form-grid">
+      <div class="form-group">
+        <label>GF Indicado</label>
+        <select id="f-gf-indicado">
+          <option value="">Selecione um GF</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Líder Responsável</label>
+        <input type="text" id="f-lider" placeholder="Nome do líder" readonly style="background:#f5f0ea">
+      </div>
+      <div class="form-group">
+        <label>Etapa no Kanban</label>
+        <select id="f-status">
+          <option value="lead">🙋 Lead</option>
+          <option value="aguardando">⏳ Aguardando Retorno</option>
+          <option value="emAlocacao">🔄 Em Alocação</option>
+          <option value="alocado">✅ Alocado</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Observações</label>
+        <textarea id="f-obs" placeholder="Alguma informação adicional..."></textarea>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button class="btn btn-primary" onclick="salvarLead()">💾 Salvar Interessado</button>
+      <button class="btn btn-gold" onclick="switchTab('buscar')">🔍 Buscar GF Próximo</button>
+      <button class="btn btn-outline" onclick="limparForm()">✕ Limpar</button>
+    </div>
+  </div>
+</div>
+
+<!-- GRUPOS FAMILIARES -->
+<div id="tab-gfs" class="tab-panel">
+  <h2 class="section-title">Grupos Familiares</h2>
+  <p class="section-sub">Cadastre e gerencie os GFs da Igreja Família Sorocaba.</p>
+
+  <div class="card">
+    <div class="card-title">➕ Cadastrar / Editar GF</div>
+    <div class="form-grid cols3">
+      <div class="form-group">
+        <label>Nome do GF *</label>
+        <input type="text" id="gf-nome" placeholder="Ex: GF Jardim Europa">
+      </div>
+      <div class="form-group">
+        <label>Líder *</label>
+        <input type="text" id="gf-lider" placeholder="Nome do líder">
+      </div>
+      <div class="form-group">
+        <label>Dia da Reunião</label>
+        <select id="gf-dia">
+          <option value="">Selecione</option>
+          <option>Segunda</option><option>Terça</option><option>Quarta</option>
+          <option>Quinta</option><option>Sexta</option><option>Sábado</option><option>Domingo</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Horário</label>
+        <input type="time" id="gf-horario">
+      </div>
+      <div class="form-group">
+        <label>Bairro</label>
+        <input type="text" id="gf-bairro" placeholder="Bairro">
+      </div>
+      <div class="form-group">
+        <label>Vagas Disponíveis</label>
+        <input type="number" id="gf-vagas" placeholder="Ex: 8" min="0">
+      </div>
+      <div class="form-group full">
+        <label>Endereço Completo *</label>
+        <input type="text" id="gf-end" placeholder="Rua, número, bairro, Sorocaba - SP">
+      </div>
+      <div class="form-group">
+        <label>Latitude *</label>
+        <input type="text" id="gf-lat" placeholder="-23.5000">
+      </div>
+      <div class="form-group">
+        <label>Longitude *</label>
+        <input type="text" id="gf-lng" placeholder="-47.4500">
+      </div>
+    </div>
+    <div class="actions">
+      <button class="btn btn-primary" onclick="salvarGF()">💾 Salvar GF</button>
+      <button class="btn btn-outline" onclick="limparGFForm()">✕ Limpar</button>
+    </div>
+    <p class="text-muted mt8">💡 Para obter lat/lng: abra o Google Maps, clique direito no endereço e copie as coordenadas.</p>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr>
+        <th>Nome do GF</th><th>Líder</th><th>Dia</th><th>Horário</th>
+        <th>Bairro</th><th>Vagas</th><th>Ações</th>
+      </tr></thead>
+      <tbody id="gfs-tbody"></tbody>
+    </table>
+  </div>
+</div>
+
+<!-- BUSCAR GF -->
+<div id="tab-buscar" class="tab-panel">
+  <h2 class="section-title">Buscar GF Próximo</h2>
+  <p class="section-sub">Informe o endereço do interessado e encontre os 3 GFs mais próximos.</p>
+
+  <div class="card">
+    <div class="card-title">📍 Endereço do Interessado</div>
+    <div class="form-grid">
+      <div class="form-group">
+        <label>Latitude *</label>
+        <input type="text" id="b-lat" placeholder="-23.5000" oninput="calcularDistancias()">
+      </div>
+      <div class="form-group">
+        <label>Longitude *</label>
+        <input type="text" id="b-lng" placeholder="-47.4500" oninput="calcularDistancias()">
+      </div>
+      <div class="form-group">
+        <label>Dia da Semana (filtro opcional)</label>
+        <select id="b-dia" onchange="calcularDistancias()">
+          <option value="">Qualquer dia</option>
+          <option>Segunda</option><option>Terça</option><option>Quarta</option>
+          <option>Quinta</option><option>Sexta</option><option>Sábado</option><option>Domingo</option>
+        </select>
+      </div>
+      <div class="form-group" style="justify-content:flex-end">
+        <label>&nbsp;</label>
+        <button class="btn btn-gold" onclick="usarMinhaLocalizacao()">📱 Usar Minha Localização</button>
+      </div>
+    </div>
+    <p class="text-muted mt8">💡 Acesse <strong>maps.google.com</strong>, clique com botão direito no endereço → as coordenadas aparecem no topo do menu.</p>
+  </div>
+
+  <div id="resultados-gf"></div>
+</div>
+
+<!-- MODAL EDITAR LEAD -->
+<div class="modal-overlay" id="modal-lead">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>✏️ Editar Interessado</h3>
+      <button class="close-btn" onclick="fecharModal('modal-lead')">✕</button>
+    </div>
+    <div class="form-grid">
+      <div class="form-group"><label>Nome</label><input type="text" id="m-nome"></div>
+      <div class="form-group"><label>Telefone</label><input type="text" id="m-tel"></div>
+      <div class="form-group"><label>Idade</label><input type="number" id="m-idade"></div>
+      <div class="form-group">
+        <label>Estado Civil</label>
+        <select id="m-civil">
+          <option>Solteiro(a)</option><option>Casado(a)</option>
+          <option>Divorciado(a)</option><option>Viúvo(a)</option><option>União Estável</option>
+        </select>
+      </div>
+      <div class="form-group"><label>Filhos</label><input type="number" id="m-filhos"></div>
+      <div class="form-group">
+        <label>Dia Preferido</label>
+        <select id="m-dia">
+          <option>Segunda</option><option>Terça</option><option>Quarta</option>
+          <option>Quinta</option><option>Sexta</option><option>Sábado</option><option>Domingo</option>
+        </select>
+      </div>
+      <div class="form-group full"><label>Endereço</label><input type="text" id="m-end"></div>
+      <div class="form-group"><label>GF Indicado</label>
+        <select id="m-gf"></select>
+      </div>
+      <div class="form-group"><label>Líder</label><input type="text" id="m-lider" readonly style="background:#f5f0ea"></div>
+      <div class="form-group">
+        <label>Etapa no Kanban</label>
+        <select id="m-status">
+          <option value="lead">🙋 Lead</option>
+          <option value="aguardando">⏳ Aguardando Retorno</option>
+          <option value="emAlocacao">🔄 Em Alocação</option>
+          <option value="alocado">✅ Alocado</option>
+        </select>
+      </div>
+      <div class="form-group full"><label>Observações</label><textarea id="m-obs"></textarea></div>
+    </div>
+    <input type="hidden" id="m-idx">
+    <div class="actions">
+      <button class="btn btn-primary" onclick="salvarEdicao()">💾 Salvar</button>
+      <button class="btn btn-outline" onclick="fecharModal('modal-lead')">Cancelar</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL VER GF -->
+<div class="modal-overlay" id="modal-ver-gf">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 id="mgf-titulo">🏠 Grupo Familiar</h3>
+      <button class="close-btn" onclick="fecharModal('modal-ver-gf')">✕</button>
+    </div>
+    <div id="mgf-corpo"></div>
+    <div class="actions" style="margin-top:20px">
+      <button class="btn btn-gold" onclick="editarGFDoModal()">✏️ Editar este GF</button>
+      <button class="btn btn-outline" onclick="fecharModal('modal-ver-gf')">Fechar</button>
+    </div>
+  </div>
+</div>
+
+<!-- LOADING -->
+<div id="loading-overlay" style="display:flex;position:fixed;inset:0;background:rgba(250,247,242,0.92);z-index:9998;align-items:center;justify-content:center;flex-direction:column;gap:14px">
+  <div style="width:44px;height:44px;border:4px solid var(--border);border-top-color:var(--gold);border-radius:50%;animation:spin .8s linear infinite"></div>
+  <p style="font-family:'DM Sans',sans-serif;color:var(--text-muted);font-size:0.9rem">Conectando ao banco de dados...</p>
+</div>
+<style>@keyframes spin { to { transform: rotate(360deg); } }</style>
+
+<div id="toast"></div>
+
+<script type="module">
+// ══════════════════════════════════════
+// FIREBASE
+// ══════════════════════════════════════
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyDKsT-725n62pZL_T9jCnhdOwmDWfYMXL0",
+  authDomain: "alocacaoigrejafamilia.firebaseapp.com",
+  projectId: "alocacaoigrejafamilia",
+  storageBucket: "alocacaoigrejafamilia.firebasestorage.app",
+  messagingSenderId: "369445526234",
+  appId: "1:369445526234:web:0da06d88ed9751f0d223e3",
+  measurementId: "G-2HRQXZDCYK"
+};
+
+const app = initializeApp(firebaseConfig);
+const db  = getFirestore(app);
+
+// ══════════════════════════════════════
+// STATE
+// ══════════════════════════════════════
+let leads = [];
+let gfs   = [];
+
+async function carregarDados() {
+  try {
+    mostrarLoading(true);
+    const leadsSnap = await getDoc(doc(db, 'dados', 'leads'));
+    const gfsSnap   = await getDoc(doc(db, 'dados', 'gfs'));
+    leads = leadsSnap.exists() ? leadsSnap.data().lista : [];
+    gfs   = gfsSnap.exists()   ? gfsSnap.data().lista   : [];
+    mostrarLoading(false);
+    renderDashboard();
+    renderGFs();
+    populateGFSelect('f-gf-indicado');
+  } catch(e) {
+    mostrarLoading(false);
+    toast('⚠️ Erro ao carregar dados. Verifique a conexão.');
+    console.error(e);
+  }
+}
+
+async function salvarDados() {
+  try {
+    await setDoc(doc(db, 'dados', 'leads'), { lista: leads });
+    await setDoc(doc(db, 'dados', 'gfs'),   { lista: gfs   });
+  } catch(e) {
+    toast('⚠️ Erro ao salvar. Verifique a conexão.');
+    console.error(e);
+  }
+}
+
+function mostrarLoading(show) {
+  document.getElementById('loading-overlay').style.display = show ? 'flex' : 'none';
+}
+
+// ══════════════════════════════════════
+// TABS
+// ══════════════════════════════════════
+function switchTab(id) {
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + id).classList.add('active');
+  event.currentTarget.classList.add('active');
+  if (id === 'dashboard') renderDashboard();
+  if (id === 'leads') renderLeads();
+  if (id === 'kanban') renderKanban();
+  if (id === 'gfs') renderGFs();
+  if (id === 'novo-lead' || id === 'modal-lead') populateGFSelect('f-gf-indicado');
+}
+
+// ══════════════════════════════════════
+// TOAST
+// ══════════════════════════════════════
+function toast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2600);
+}
+
+// ══════════════════════════════════════
+// DASHBOARD
+// ══════════════════════════════════════
+function renderDashboard() {
+  const total = leads.length;
+  const lead = leads.filter(l => !l.status || l.status === 'lead').length;
+  const aguardando = leads.filter(l => l.status === 'aguardando').length;
+  const emAlocacao = leads.filter(l => l.status === 'emAlocacao').length;
+  const alocados = leads.filter(l => l.status === 'alocado').length;
+
+  document.getElementById('stats-grid').innerHTML = `
+    <div class="stat-card"><div class="stat-num">${total}</div><div class="stat-label">Total Interessados</div></div>
+    <div class="stat-card"><div class="stat-num" style="color:#A855F7">${lead}</div><div class="stat-label">Leads</div></div>
+    <div class="stat-card"><div class="stat-num" style="color:var(--gold)">${aguardando}</div><div class="stat-label">Aguard. Retorno</div></div>
+    <div class="stat-card"><div class="stat-num" style="color:var(--brown-light)">${emAlocacao}</div><div class="stat-label">Em Alocação</div></div>
+    <div class="stat-card"><div class="stat-num" style="color:var(--green)">${alocados}</div><div class="stat-label">Alocados</div></div>
+    <div class="stat-card"><div class="stat-num" style="color:var(--brown-dark)">${gfs.length}</div><div class="stat-label">GFs Ativos</div></div>
+  `;
+
+  const recent = [...leads].slice(-8).reverse();
+  const tbody = document.getElementById('dash-tbody');
+  if (recent.length === 0) {
+    tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;color:var(--text-muted);padding:28px">Nenhum interessado cadastrado ainda.</td></tr>';
+    return;
+  }
+  tbody.innerHTML = recent.map(l => `
+    <tr>
+      <td><strong>${l.nome}</strong></td>
+      <td>${l.bairro||'—'}</td>
+      <td>${l.dia ? `<span class="badge-day badge">${l.dia}</span>` : '—'}</td>
+      <td>${l.gfIndicado||'—'}</td>
+      <td>${badgeStatus(l.status)}</td>
+    </tr>
+  `).join('');
+}
+
+// ══════════════════════════════════════
+// LEADS
+// ══════════════════════════════════════
+function badgeStatus(s) {
+  if (s === 'alocado')    return `<span class="badge badge-allocated"><span class="status-dot dot-allocated"></span>Alocado</span>`;
+  if (s === 'emAlocacao') return `<span class="badge badge-contacted"><span class="status-dot dot-contacted"></span>Em Alocação</span>`;
+  if (s === 'aguardando') return `<span class="badge badge-pending" style="background:#FEF3C7;color:#92400E"><span class="status-dot" style="background:#F59E0B"></span>Aguard. Retorno</span>`;
+  return `<span class="badge badge-pending" style="background:#F3E8FF;color:#6B21A8"><span class="status-dot" style="background:#A855F7"></span>Lead</span>`;
+}
+
+function renderLeads() {
+  const q = (document.getElementById('search-leads')?.value||'').toLowerCase();
+  const fs = document.getElementById('filter-status')?.value||'';
+  const fd = document.getElementById('filter-dia')?.value||'';
+
+  let filtered = leads.filter(l => {
+    const match = (l.nome||'').toLowerCase().includes(q) ||
+                  (l.bairro||'').toLowerCase().includes(q) ||
+                  (l.lider||'').toLowerCase().includes(q) ||
+                  (l.gfIndicado||'').toLowerCase().includes(q);
+    const ms = !fs || l.status === fs;
+    const md = !fd || l.dia === fd;
+    return match && ms && md;
+  });
+
+  const tbody = document.getElementById('leads-tbody');
+  if (filtered.length === 0) {
+    tbody.innerHTML = '<tr><td colspan="10" style="text-align:center;color:var(--text-muted);padding:28px">Nenhum resultado encontrado.</td></tr>';
+    return;
+  }
+  tbody.innerHTML = filtered.map((l, i) => {
+    const realIdx = leads.indexOf(l);
+    return `<tr>
+      <td><strong>${l.nome}</strong>${l.tel?`<br><span class="text-muted">${l.tel}</span>`:''}</td>
+      <td>${l.idade||'—'}</td>
+      <td style="max-width:150px;font-size:0.82rem">${l.end||l.bairro||'—'}</td>
+      <td>${l.civil||'—'}</td>
+      <td>${l.filhos!==''&&l.filhos!==undefined?l.filhos:'—'}</td>
+      <td>${l.dia ? `<span class="badge-day badge">${l.dia}</span>` : '—'}</td>
+      <td>${l.gfIndicado||'—'}</td>
+      <td>${l.lider||'—'}</td>
+      <td>${badgeStatus(l.status)}</td>
+      <td>
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          <button class="btn btn-sm btn-outline" onclick="editarLead(${realIdx})">✏️</button>
+          <button class="btn btn-sm btn-green" onclick="ciclarStatus(${realIdx})" title="Avançar status">↻</button>
+          <button class="btn btn-sm btn-danger" onclick="deletarLead(${realIdx})">🗑</button>
+        </div>
+      </td>
+    </tr>`;
+  }).join('');
+}
+
+function ciclarStatus(idx) {
+  const ordem = ['lead', 'aguardando', 'emAlocacao', 'alocado'];
+  const labels = { lead: 'Lead', aguardando: 'Aguardando Retorno', emAlocacao: 'Em Alocação', alocado: 'Alocado' };
+  const cur = leads[idx].status || 'lead';
+  const next = ordem[(ordem.indexOf(cur)+1) % ordem.length];
+  leads[idx].status = next;
+  salvarDados(); renderLeads(); renderDashboard(); renderKanban();
+  toast(`Etapa: "${labels[next]}"`);
+}
+
+async function deletarLead(idx) {
+  if (!confirm(`Remover "${leads[idx].nome}"?`)) return;
+  leads.splice(idx, 1);
+  await salvarDados(); renderLeads(); renderDashboard(); renderKanban();
+  toast('Interessado removido.');
+}
+
+function editarLead(idx) {
+  const l = leads[idx];
+  document.getElementById('m-idx').value = idx;
+  document.getElementById('m-nome').value = l.nome||'';
+  document.getElementById('m-tel').value = l.tel||'';
+  document.getElementById('m-idade').value = l.idade||'';
+  document.getElementById('m-civil').value = l.civil||'';
+  document.getElementById('m-filhos').value = l.filhos||'';
+  document.getElementById('m-dia').value = l.dia||'';
+  document.getElementById('m-end').value = l.end||'';
+  document.getElementById('m-status').value = l.status||'lead';
+  document.getElementById('m-obs').value = l.obs||'';
+  populateGFSelect('m-gf', l.gfIndicado);
+  document.getElementById('m-lider').value = l.lider||'';
+  document.getElementById('modal-lead').classList.add('open');
+}
+
+async function salvarEdicao() {
+  const idx = parseInt(document.getElementById('m-idx').value);
+  const gfSel = document.getElementById('m-gf').value;
+  const gfObj = gfs.find(g => g.nome === gfSel);
+  leads[idx] = {
+    ...leads[idx],
+    nome: document.getElementById('m-nome').value,
+    tel: document.getElementById('m-tel').value,
+    idade: document.getElementById('m-idade').value,
+    civil: document.getElementById('m-civil').value,
+    filhos: document.getElementById('m-filhos').value,
+    dia: document.getElementById('m-dia').value,
+    end: document.getElementById('m-end').value,
+    status: document.getElementById('m-status').value,
+    obs: document.getElementById('m-obs').value,
+    gfIndicado: gfSel,
+    lider: gfObj ? gfObj.lider : document.getElementById('m-lider').value,
+  };
+  await salvarDados(); renderLeads(); renderDashboard(); renderKanban();
+  fecharModal('modal-lead');
+  toast('Dados atualizados com sucesso!');
+}
+
+// ══════════════════════════════════════
+// NOVO LEAD
+// ══════════════════════════════════════
+async function salvarLead() {
+  const nome = document.getElementById('f-nome').value.trim();
+  if (!nome) { toast('⚠️ Informe o nome do interessado.'); return; }
+  const gfSel = document.getElementById('f-gf-indicado').value;
+  const gfObj = gfs.find(g => g.nome === gfSel);
+  leads.push({
+    nome, tel: document.getElementById('f-tel').value,
+    idade: document.getElementById('f-idade').value,
+    civil: document.getElementById('f-civil').value,
+    filhos: document.getElementById('f-filhos').value,
+    dia: document.getElementById('f-dia').value,
+    end: document.getElementById('f-end').value,
+    bairro: document.getElementById('f-bairro').value,
+    cep: document.getElementById('f-cep').value,
+    lat: document.getElementById('f-lat').value,
+    gfIndicado: gfSel,
+    lider: gfObj ? gfObj.lider : '',
+    status: document.getElementById('f-status').value,
+    obs: document.getElementById('f-obs').value,
+  });
+  await salvarDados(); limparForm();
+  renderDashboard(); renderKanban();
+  toast('✅ Interessado salvo com sucesso!');
+}
+
+function limparForm() {
+  ['f-nome','f-tel','f-idade','f-civil','f-filhos','f-dia','f-end','f-bairro','f-cep','f-lat','f-obs'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.value = '';
+  });
+  document.getElementById('f-gf-indicado').value = '';
+  document.getElementById('f-lider').value = '';
+  document.getElementById('f-status').value = 'lead';
+}
+
+function populateGFSelect(selId, selected='') {
+  const sel = document.getElementById(selId);
+  if (!sel) return;
+  sel.innerHTML = '<option value="">Selecione um GF</option>' +
+    gfs.map(g => `<option value="${g.nome}" ${g.nome===selected?'selected':''}>${g.nome} — ${g.lider} (${g.dia})</option>`).join('');
+  sel.onchange = function() {
+    const gfObj = gfs.find(g => g.nome === this.value);
+    const liderId = selId === 'f-gf-indicado' ? 'f-lider' : 'm-lider';
+    const liderEl = document.getElementById(liderId);
+    if (liderEl && gfObj) liderEl.value = gfObj.lider;
+    else if (liderEl) liderEl.value = '';
+  };
+}
+
+// ══════════════════════════════════════
+// GFs
+// ══════════════════════════════════════
+async function salvarGF() {
+  const nome = document.getElementById('gf-nome').value.trim();
+  const lider = document.getElementById('gf-lider').value.trim();
+  const lat = parseFloat(document.getElementById('gf-lat').value);
+  const lng = parseFloat(document.getElementById('gf-lng').value);
+  if (!nome || !lider) { toast('⚠️ Nome e líder são obrigatórios.'); return; }
+  if (isNaN(lat) || isNaN(lng)) { toast('⚠️ Informe latitude e longitude válidas.'); return; }
+  gfs.push({
+    nome, lider, dia: document.getElementById('gf-dia').value,
+    horario: document.getElementById('gf-horario').value,
+    bairro: document.getElementById('gf-bairro').value,
+    vagas: document.getElementById('gf-vagas').value,
+    end: document.getElementById('gf-end').value, lat, lng,
+  });
+  await salvarDados(); renderGFs(); limparGFForm();
+  toast('✅ GF cadastrado com sucesso!');
+}
+
+function limparGFForm() {
+  ['gf-nome','gf-lider','gf-dia','gf-horario','gf-bairro','gf-vagas','gf-end','gf-lat','gf-lng'].forEach(id => {
+    const el = document.getElementById(id); if (el) el.value='';
+  });
+}
+
+async function deletarGF(idx) {
+  if (!confirm(`Remover "${gfs[idx].nome}"?`)) return;
+  gfs.splice(idx, 1); await salvarDados(); renderGFs();
+  toast('GF removido.');
+}
+
+let gfModalIdx = null;
+
+function verGF(idx) {
+  const g = gfs[idx];
+  gfModalIdx = idx;
+  document.getElementById('mgf-titulo').textContent = '🏠 ' + g.nome;
+  const campo = (label, valor) => valor ? `
+    <div style="display:flex;flex-direction:column;gap:4px">
+      <span style="font-size:0.75rem;font-weight:600;color:var(--text-muted);text-transform:uppercase;letter-spacing:.04em">${label}</span>
+      <span style="font-size:0.92rem;color:var(--text)">${valor}</span>
+    </div>` : '';
+  const mapsUrl = `https://www.google.com/maps?q=${g.lat},${g.lng}`;
+  document.getElementById('mgf-corpo').innerHTML = `
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+      ${campo('Líder', g.lider)}
+      ${campo('Dia', g.dia)}
+      ${campo('Horário', g.horario)}
+      ${campo('Bairro', g.bairro)}
+      ${campo('Vagas', g.vagas)}
+      ${campo('Latitude', g.lat)}
+      ${campo('Longitude', g.lng)}
+    </div>
+    <div style="margin-top:14px">
+      ${campo('Endereço Completo', g.end)}
+    </div>
+    ${g.lat && g.lng ? `
+    <a href="${mapsUrl}" target="_blank" class="btn btn-green btn-sm" style="margin-top:14px;display:inline-flex">
+      🗺️ Ver no Google Maps
+    </a>` : ''}
+  `;
+  document.getElementById('modal-ver-gf').classList.add('open');
+}
+
+async function editarGFDoModal() {
+  const g = gfs[gfModalIdx];
+  fecharModal('modal-ver-gf');
+  document.getElementById('gf-nome').value = g.nome || '';
+  document.getElementById('gf-lider').value = g.lider || '';
+  document.getElementById('gf-dia').value = g.dia || '';
+  document.getElementById('gf-horario').value = g.horario || '';
+  document.getElementById('gf-bairro').value = g.bairro || '';
+  document.getElementById('gf-vagas').value = g.vagas || '';
+  document.getElementById('gf-end').value = g.end || '';
+  document.getElementById('gf-lat').value = g.lat || '';
+  document.getElementById('gf-lng').value = g.lng || '';
+  gfs.splice(gfModalIdx, 1);
+  await salvarDados(); renderGFs();
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-gfs').classList.add('active');
+  document.querySelectorAll('.tab-btn')[3].classList.add('active');
+  toast('✏️ Edite os dados e clique em Salvar GF.');
+}
+
+function renderGFs() {
+  const tbody = document.getElementById('gfs-tbody');
+  if (gfs.length === 0) {
+    tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;color:var(--text-muted);padding:28px">Nenhum GF cadastrado.</td></tr>';
+    return;
+  }
+  tbody.innerHTML = gfs.map((g, i) => `
+    <tr>
+      <td><strong>${g.nome}</strong></td>
+      <td>${g.lider}</td>
+      <td>${g.dia ? `<span class="badge-day badge">${g.dia}</span>` : '—'}</td>
+      <td>${g.horario||'—'}</td>
+      <td>${g.bairro||'—'}</td>
+      <td>${g.vagas||'—'}</td>
+      <td>
+        <div style="display:flex;gap:6px">
+          <button class="btn btn-sm btn-outline" onclick="verGF(${i})">👁 Ver</button>
+          <button class="btn btn-sm btn-danger" onclick="deletarGF(${i})">🗑</button>
+        </div>
+      </td>
+    </tr>
+  `).join('');
+}
+
+// ══════════════════════════════════════
+// BUSCAR GF (DISTÂNCIA)
+// ══════════════════════════════════════
+function haversine(lat1, lng1, lat2, lng2) {
+  const R = 6371;
+  const dLat = (lat2-lat1)*Math.PI/180;
+  const dLng = (lng2-lng1)*Math.PI/180;
+  const a = Math.sin(dLat/2)**2 + Math.cos(lat1*Math.PI/180)*Math.cos(lat2*Math.PI/180)*Math.sin(dLng/2)**2;
+  return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
+}
+
+function calcularDistancias() {
+  const lat = parseFloat(document.getElementById('b-lat').value);
+  const lng = parseFloat(document.getElementById('b-lng').value);
+  const dia = document.getElementById('b-dia').value;
+  const container = document.getElementById('resultados-gf');
+
+  if (isNaN(lat) || isNaN(lng)) {
+    container.innerHTML = '';
+    return;
+  }
+
+  let lista = gfs.filter(g => !dia || g.dia === dia);
+  if (lista.length === 0) {
+    container.innerHTML = `<div class="empty-state"><div class="icon">😕</div><p>Nenhum GF encontrado para o filtro selecionado.</p></div>`;
+    return;
+  }
+
+  lista = lista.map(g => ({ ...g, dist: haversine(lat, lng, g.lat, g.lng) }))
+               .sort((a,b) => a.dist - b.dist)
+               .slice(0, 3);
+
+  const mapsUrl = (g) => `https://www.google.com/maps/dir/?api=1&origin=${lat},${lng}&destination=${g.lat},${g.lng}&travelmode=driving`;
+
+  container.innerHTML = `
+    <h3 style="font-family:'Playfair Display',serif;color:var(--brown-dark);margin-bottom:14px">
+      🏆 3 GFs mais próximos
+    </h3>
+    ${lista.map((g, i) => `
+      <div class="gf-result-card">
+        <div style="display:flex;align-items:center;gap:14px;flex:1">
+          <div class="gf-rank rank-${i+1}">${i+1}º</div>
+          <div class="gf-info">
+            <h4>${g.nome}</h4>
+            <p>👤 ${g.lider} &nbsp;|&nbsp; 📍 ${g.bairro||g.end}</p>
+            <div class="gf-meta">
+              ${g.dia ? `<span class="badge-day badge">${g.dia}</span>` : ''}
+              ${g.horario ? `<span class="badge-day badge">⏰ ${g.horario}</span>` : ''}
+              ${g.vagas ? `<span class="badge-day badge">🪑 ${g.vagas} vagas</span>` : ''}
+            </div>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:flex-end;gap:8px">
+          <div class="gf-dist">📏 ${g.dist.toFixed(1)} km</div>
+          <a href="${mapsUrl(g)}" target="_blank" class="btn btn-sm btn-green">🗺️ Ver Rota</a>
+          <button class="btn btn-sm btn-outline" onclick="preencherGFNoLead('${g.nome}')">✓ Selecionar</button>
+        </div>
+      </div>
+    `).join('')}
+    <p class="text-muted" style="margin-top:8px">Clique em "Ver Rota" para abrir no Google Maps. Clique em "Selecionar" para usar ao cadastrar um interessado.</p>
+  `;
+}
+
+function preencherGFNoLead(nomeGF) {
+  const btn = document.querySelector('.tab-btn');
+  // Switch to novo-lead tab and fill gf
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-novo-lead').classList.add('active');
+  document.querySelectorAll('.tab-btn')[2].classList.add('active');
+  populateGFSelect('f-gf-indicado', nomeGF);
+  const gfObj = gfs.find(g => g.nome === nomeGF);
+  if (gfObj) document.getElementById('f-lider').value = gfObj.lider;
+  toast(`GF "${nomeGF}" selecionado!`);
+}
+
+function usarMinhaLocalizacao() {
+  if (!navigator.geolocation) { toast('Geolocalização não suportada.'); return; }
+  navigator.geolocation.getCurrentPosition(pos => {
+    document.getElementById('b-lat').value = pos.coords.latitude.toFixed(6);
+    document.getElementById('b-lng').value = pos.coords.longitude.toFixed(6);
+    calcularDistancias();
+    toast('📍 Localização obtida!');
+  }, () => toast('Não foi possível obter a localização.'));
+}
+
+// ══════════════════════════════════════
+// MODAL
+// ══════════════════════════════════════
+function fecharModal(id) {
+  document.getElementById(id).classList.remove('open');
+}
+document.querySelectorAll('.modal-overlay').forEach(m => {
+  m.addEventListener('click', e => { if (e.target === m) m.classList.remove('open'); });
+});
+
+// ══════════════════════════════════════
+// KANBAN
+// ══════════════════════════════════════
+function renderKanban() {
+  const colunas = ['lead', 'aguardando', 'emAlocacao', 'alocado'];
+  colunas.forEach(col => {
+    const items = leads.filter(l => (l.status || 'lead') === col);
+    document.getElementById(`k-count-${col}`).textContent = items.length;
+    const el = document.getElementById(`k-col-${col}`);
+    if (items.length === 0) {
+      el.innerHTML = `<div class="kanban-empty">Nenhum aqui ainda</div>`;
+      return;
+    }
+    el.innerHTML = items.map(l => {
+      const idx = leads.indexOf(l);
+      return `
+        <div class="kanban-card" onclick="editarLead(${idx})">
+          <h5>${l.nome}</h5>
+          <p>${l.bairro || l.end || '—'}${l.tel ? ` · ${l.tel}` : ''}</p>
+          <div class="card-tags">
+            ${l.dia ? `<span class="badge-day badge">${l.dia}</span>` : ''}
+            ${l.gfIndicado ? `<span class="badge-day badge" style="background:rgba(74,124,89,0.12);color:var(--green)">🏠 ${l.gfIndicado}</span>` : ''}
+          </div>
+        </div>`;
+    }).join('');
+  });
+}
+function exportarDados() {
+  const dados = { leads, gfs, exportadoEm: new Date().toISOString() };
+  const json = JSON.stringify(dados, null, 2);
+  const data = new Date().toLocaleDateString('pt-BR').replace(/\//g, '-');
+  // Encode UTF-8 safely (handles ã, ç, é etc.)
+  const bytes = new TextEncoder().encode(json);
+  let binary = '';
+  bytes.forEach(b => binary += String.fromCharCode(b));
+  const base64 = btoa(binary);
+  const a = document.createElement('a');
+  a.href = 'data:application/json;base64,' + base64;
+  a.download = `gf-manager-backup-${data}.json`;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  toast('✅ Backup exportado com sucesso!');
+}
+
+function importarDados() {
+  document.getElementById('import-file').click();
+}
+
+async function lerArquivoImport(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = async function(e) {
+    try {
+      const dados = JSON.parse(e.target.result);
+      if (!dados.leads || !dados.gfs) {
+        toast('⚠️ Arquivo inválido. Certifique-se de usar um backup exportado por este sistema.');
+        return;
+      }
+      const totalLeads = dados.leads.length;
+      const totalGFs = dados.gfs.length;
+      if (!confirm(`Importar ${totalLeads} interessado(s) e ${totalGFs} GF(s)?\n\nAtenção: os dados atuais serão substituídos.`)) return;
+      leads = dados.leads;
+      gfs = dados.gfs;
+      await salvarDados();
+      renderDashboard(); renderGFs(); renderKanban();
+      populateGFSelect('f-gf-indicado');
+      toast(`✅ Importados: ${totalLeads} interessados e ${totalGFs} GFs!`);
+    } catch(err) {
+      toast('⚠️ Erro ao ler o arquivo. Verifique se é um JSON válido.');
+    }
+    event.target.value = '';
+  };
+  reader.readAsText(file);
+}
+
+// ══════════════════════════════════════
+// EXPOR FUNÇÕES AO HTML (type=module exige isso)
+// ══════════════════════════════════════
+window.switchTab        = switchTab;
+window.salvarLead       = salvarLead;
+window.salvarEdicao     = salvarEdicao;
+window.salvarGF         = salvarGF;
+window.deletarGF        = deletarGF;
+window.verGF            = verGF;
+window.editarGFDoModal  = editarGFDoModal;
+window.deletarLead      = deletarLead;
+window.editarLead       = editarLead;
+window.ciclarStatus     = ciclarStatus;
+window.fecharModal      = fecharModal;
+window.limparForm       = limparForm;
+window.limparGFForm     = limparGFForm;
+window.calcularDistancias = calcularDistancias;
+window.usarMinhaLocalizacao = usarMinhaLocalizacao;
+window.preencherGFNoLead = preencherGFNoLead;
+window.importarDados    = importarDados;
+window.exportarDados    = exportarDados;
+window.lerArquivoImport = lerArquivoImport;
+window.renderLeads      = renderLeads;
+
+// ══════════════════════════════════════
+// INIT
+// ══════════════════════════════════════
+carregarDados();
+</script>
+</body>
+</html>
